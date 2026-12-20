@@ -18,4 +18,5 @@ declare module "lucide-react" {
   export const CheckCircle2: typeof Icon;
   export const Zap: typeof Icon;
   export const Shield: typeof Icon;
+  export const CalendarDays: typeof Icon;
 }

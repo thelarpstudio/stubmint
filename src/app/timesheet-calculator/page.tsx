@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import HomePage from "../page";
+import { TimesheetClientPage } from "./TimesheetClientPage";
 
 export const metadata: Metadata = {
-  title: "Free Time Sheet Calculator (2026) — Weekly Hours & Pay | StubMint",
+  title: "Free Weekly Timesheet Calculator (CSV & PDF Export) | StubMint",
   description:
-    "Calculate weekly timesheet hours, lunch breaks, overtime pay, and export clean PDF or CSV timesheets instantly with StubMint.",
+    "Calculate weekly timesheet hours, lunch breaks, overtime pay, and export clean CSV or PDF timesheets instantly with StubMint.",
   alternates: {
     canonical: "/timesheet-calculator",
   },
 };
 
 export default function TimesheetPage() {
-  return <HomePage />;
+  return <TimesheetClientPage />;
 }

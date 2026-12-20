@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, FileSpreadsheet, Clock } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { TimeCardCalculator } from "@/components/TimeCardCalculator";
+import { TimesheetGridCalculator } from "@/components/TimesheetGridCalculator";
 import { STATE_PAYCHECK_DATA } from "@/data/states";
 
 const TIMESHEET_FAQS = [
@@ -60,7 +60,7 @@ export function TimesheetClientPage() {
               </p>
             </div>
 
-            <TimeCardCalculator onOpenPro={openPro} />
+            <TimesheetGridCalculator onOpenPro={openPro} />
           </section>
 
           <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">

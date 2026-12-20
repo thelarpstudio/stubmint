@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { jsPDF } from "jspdf";
+import { trackEvent } from "@/lib/analytics";
 import {
   Plus,
   Trash2,
@@ -127,6 +128,7 @@ export function TimesheetGridCalculator({
   };
 
   const handleExportCSV = () => {
+    trackEvent("export_csv", { tool: "timesheet" });
     const header = ["Project / Task", "Rate ($/hr)", ...DAYS, "Total Hours", "Total ($)"];
     const body = rows.map((r, idx) => {
       const rs = totals.rowSummaries[idx];
@@ -156,6 +158,7 @@ export function TimesheetGridCalculator({
   };
 
   const handleExportPDF = () => {
+    trackEvent("export_pdf", { tool: "timesheet" });
     const doc = new jsPDF({ orientation: "landscape" });
     doc.setFontSize(18);
     doc.setTextColor(15, 23, 42);
@@ -205,6 +208,7 @@ export function TimesheetGridCalculator({
   };
 
   const handleConvertToInvoice = () => {
+    trackEvent("convert_to_invoice", { source: "timesheet" });
     const avgRate =
       totals.grandHours > 0 ? totals.grandBillable / totals.grandHours : 0;
     const params = new URLSearchParams({
@@ -393,7 +397,10 @@ export function TimesheetGridCalculator({
         </button>
 
         <button
-          onClick={onOpenPro}
+          onClick={() => {
+            trackEvent("open_pro_modal", { source: "timesheet" });
+            onOpenPro();
+          }}
           className="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-emerald-600 cursor-pointer"
         >
           <Sparkles className="h-3.5 w-3.5 text-emerald-500" />

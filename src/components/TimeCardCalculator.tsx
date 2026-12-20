@@ -18,6 +18,7 @@ import {
   formatHoursMinutes,
 } from "@/lib/calculations";
 import { exportTimeCardCSV, exportTimeCardPDF } from "@/lib/pdfExport";
+import { trackEvent } from "@/lib/analytics";
 
 const DEFAULT_ENTRIES: DayEntry[] = [
   { id: "mon", day: "Monday", startTime: "09:00", endTime: "17:30", breakMinutes: 30, enabled: true },
@@ -105,11 +106,13 @@ export function TimeCardCalculator({ onOpenPro }: TimeCardCalculatorProps) {
       `Gross Pay: $${summary.grossPay.toFixed(2)}`,
     ].join("\n");
     navigator.clipboard.writeText(text);
+    trackEvent("copy_summary", { tool: "timecard" });
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleConvertToInvoice = () => {
+    trackEvent("convert_to_invoice", { source: "timecard" });
     const params = new URLSearchParams({
       hours: summary.totalHours.toFixed(2),
       rate: hourlyRate.toString(),
@@ -371,7 +374,8 @@ export function TimeCardCalculator({ onOpenPro }: TimeCardCalculatorProps) {
       {/* Action Buttons */}
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button
-          onClick={() =>
+          onClick={() => {
+            trackEvent("export_pdf", { tool: "timecard" });
             exportTimeCardPDF(
               summary,
               workerName,
@@ -379,8 +383,8 @@ export function TimeCardCalculator({ onOpenPro }: TimeCardCalculatorProps) {
               hourlyRate,
               "$",
               false
-            )
-          }
+            );
+          }}
           className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 cursor-pointer"
         >
           <Download className="h-4 w-4" />
@@ -396,7 +400,10 @@ export function TimeCardCalculator({ onOpenPro }: TimeCardCalculatorProps) {
         </button>
 
         <button
-          onClick={() => exportTimeCardCSV(summary, workerName, "$")}
+          onClick={() => {
+            trackEvent("export_csv", { tool: "timecard" });
+            exportTimeCardCSV(summary, workerName, "$");
+          }}
           className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 cursor-pointer"
         >
           <FileSpreadsheet className="h-4 w-4 text-slate-500" />
@@ -421,7 +428,10 @@ export function TimeCardCalculator({ onOpenPro }: TimeCardCalculatorProps) {
         </button>
 
         <button
-          onClick={onOpenPro}
+          onClick={() => {
+            trackEvent("open_pro_modal", { source: "timecard" });
+            onOpenPro();
+          }}
           className="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-emerald-600 cursor-pointer"
         >
           <Sparkles className="h-3.5 w-3.5 text-emerald-500" />

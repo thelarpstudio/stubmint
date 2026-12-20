@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
+import { trackEvent } from "@/lib/analytics";
 import { Download, Plus, Trash2 } from "lucide-react";
 
 interface LineItem {
@@ -63,6 +64,7 @@ export function InvoiceGenerator() {
   };
 
   const handleDownloadPDF = () => {
+    trackEvent("export_pdf", { tool: "invoice" });
     const doc = new jsPDF();
     doc.setFontSize(22);
     doc.setTextColor(15, 23, 42);

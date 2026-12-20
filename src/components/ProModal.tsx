@@ -1,6 +1,7 @@
 "use client";
 
 import { X, Check, Sparkles, ShieldCheck } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 interface ProModalProps {
   open: boolean;
@@ -54,6 +55,7 @@ export function ProModal({ open, onClose }: ProModalProps) {
             href="#checkout-monthly"
             onClick={(e) => {
               e.preventDefault();
+              trackEvent("click_pro_plan", { plan: "monthly" });
               alert(
                 "Connect your LemonSqueezy / Paddle / Stripe checkout URL here!"
               );
@@ -70,6 +72,7 @@ export function ProModal({ open, onClose }: ProModalProps) {
             href="#checkout-lifetime"
             onClick={(e) => {
               e.preventDefault();
+              trackEvent("click_pro_plan", { plan: "lifetime" });
               alert(
                 "Connect your LemonSqueezy / Paddle / Stripe checkout URL here!"
               );
